@@ -1,52 +1,115 @@
+import { siteConfig } from "@/lib/site-config";
+
 export default function SchemaPerson() {
-  const schema = {
+  const { brand, links, faqs } = siteConfig;
+
+  const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Avik Mandal",
-    url: "https://avikmandal.vercel.app",
-    image: "https://avikmandal.vercel.app/avatar.png",
-    email: "mailto:avikmandal.901@gmail.com",
-    telephone: "+91-8926194726",
-    jobTitle: "Frontend Web Developer",
-    worksFor: {
-      "@type": "Organization",
-      name: "Maity Innovations Private Limited",
-    },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Dr. B. C. Roy Engineering College, Durgapur",
-    },
-
-
-
-    
+    name: brand.name,
+    alternateName: "Miles With Avik",
+    url: brand.domain,
+    image: `${brand.domain}${brand.ogImage}`,
+    email: `mailto:${brand.email}`,
+    telephone: `+${links.whatsappNumber}`,
+    jobTitle: "Web Developer & Himalayan 450 Rider",
+    description: brand.description,
+    alumniOf: [
+      {
+        "@type": "CollegeOrUniversity",
+        name: "Dr. B. C. Roy Engineering College, Durgapur",
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        name: "Kharagpur College (Vidyasagar University)",
+      },
+    ],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Kharagpur",
+      addressLocality: "Durgapur",
       addressRegion: "West Bengal",
       addressCountry: "India",
     },
     sameAs: [
-      "https://github.com/avik-mandal",
-      "https://www.linkedin.com/in/avik-mandal",
-    ],
+      links.instagramUrl,
+      links.facebookUrl,
+      links.githubUrl,
+      links.linkedinUrl,
+    ].filter(Boolean),
     knowsAbout: [
       "React",
       "Next.js",
-      "JavaScript",
+      "TypeScript",
       "Tailwind CSS",
       "Node.js",
+      "PHP",
+      "Laravel",
       "MongoDB",
       "PostgreSQL",
       "Docker",
+      "SEO Optimization",
       "Web Development",
     ],
   };
 
+  const professionalServiceSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Avik Mandal — Web Developer in Durgapur & Freelance React Developer India",
+    url: brand.domain,
+    image: `${brand.domain}${brand.ogImage}`,
+    email: brand.email,
+    telephone: `+${links.whatsappNumber}`,
+    priceRange: "₹5,999 - ₹50,000+",
+    areaServed: ["Durgapur", "West Bengal", "India", "Worldwide"],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Durgapur",
+      addressRegion: "West Bengal",
+      addressCountry: "IN",
+    },
+    provider: {
+      "@type": "Person",
+      name: brand.name,
+    },
+    serviceType: [
+      "Web Development",
+      "React & Next.js Development",
+      "E-Commerce Website Development",
+      "UI/UX Redesign",
+      "Technical SEO & Speed Optimization",
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(professionalServiceSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+    </>
   );
 }

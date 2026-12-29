@@ -1,26 +1,28 @@
-// app/page.tsx
 import React from "react";
-import Header from "../components/Header";
-import Hero from "../components/Hero";
+import Hero from "@/components/Hero";
+import DailyReelStrip from "@/components/DailyReelStrip";
 import About from "./about/page";
 import Skills from "./skills/page";
-import Services from "./services/page";
 import Projects from "./projects/page";
-import { Contact } from "lucide-react";
-import ContactForm from "./contact/page";
+import MilesWithAvikSection from "@/components/MilesWithAvikSection";
+import SocialFeedSection from "@/components/SocialFeedSection";
+import Services from "./services/page";
 import ResumePage from "./resume/page";
+import ContactForm from "./contact/page";
 
 export default function Page() {
   return (
     <>
-        <Hero />
-        <Header/>
-        <About />
-        <Skills />
-        <Projects />
-        <Services />
-        <ResumePage/>
-        <ContactForm/>
+      <Hero />
+      <DailyReelStrip />
+      <About />
+      <Skills />
+      <Projects />
+      <MilesWithAvikSection />
+      <SocialFeedSection />
+      <Services />
+      <ResumePage />
+      <ContactForm />
     </>
   );
 }

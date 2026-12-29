@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="75%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <rect width="1200" height="630" fill="url(#sun)"/>
+  <!-- Mountain silhouette -->
+  <path d="M0 520 L180 390 L330 460 L540 290 L740 430 L920 320 L1100 410 L1200 350 L1200 630 L0 630 Z" fill="#090d16" opacity="0.9"/>
+  <path d="M0 560 L240 460 L480 530 L720 420 L980 510 L1200 440 L1200 630 L0 630 Z" fill="#030712"/>
+  <!-- Road line -->
+  <path d="M680 630 Q780 520 960 470" stroke="#f59e0b" stroke-width="3" stroke-dasharray="14 10" fill="none" opacity="0.7"/>
+  <!-- Badge -->
+  <rect x="72" y="72" width="330" height="40" rx="20" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-opacity="0.4"/>
+  <text x="237" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#67e8f9">DURGAPUR, INDIA • AVAILABLE FOR HIRE</text>
+  <!-- Title -->
+  <text x="72" y="200" font-family="system-ui, sans-serif" font-size="68" font-weight="900" fill="#ffffff">Avik Mandal</text>
+  <text x="72" y="262" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#cbd5e1">Web Developer &amp; Himalayan 450 Rider</text>
+  <rect x="72" y="294" width="240" height="4" rx="2" fill="url(#accent)"/>
+  <!-- Stats -->
+  <text x="72" y="362" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#94a3b8">React • Next.js • TypeScript • Node.js • Laravel • Docker</text>
+  <text x="72" y="420" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#fbbf24">Bike. Sapne. Miles. — 20,362 km in 2026</text>
+  <text x="72" y="545" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#38bdf8">avikmandal.online  •  @miles.with.avik</text>
+</svg>
